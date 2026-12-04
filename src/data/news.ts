@@ -19,7 +19,7 @@ export const news: NewsItem[] = [
     date: "2026-06",
     kind: "Milestone",
     venue: "TUM University Hospital",
-    title: "Started a new position as Senior Postdoctoral Researcher",
+    title: "Joined TUM University Hospital as Postdoctoral Researcher",
     desc: "Joined the Klinikum rechts der Isar (TUM University Hospital) to lead research on open-world medical vision for early and rare disease detection.",
   },
   {

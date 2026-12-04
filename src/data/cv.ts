@@ -4,7 +4,7 @@ export const experiences: Experience[] = [
     {
         company: 'TUM University Hospital (Klinikum rechts der Isar)',
         time: '2026 - present',
-        title: 'Senior Postdoctoral Researcher',
+        title: 'Postdoctoral Researcher',
         location: 'Munich, Germany',
         description: 'Research on open-world medical vision, developing generative models to detect rare and previously unseen pathology in clinical imaging.',
     },
