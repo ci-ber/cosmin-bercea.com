@@ -20,7 +20,7 @@ export const news: NewsItem[] = [
     kind: "Milestone",
     venue: "TUM University Hospital",
     title: "Started a new position as Senior Postdoctoral Researcher",
-    desc: "Joined the Klinikum rechts der Isar (TUM University Hospital) to lead research on normative and generative learning and digital twins in healthcare, and to co-coordinate TWIN-X, a Horizon Europe project.",
+    desc: "Joined the Klinikum rechts der Isar (TUM University Hospital) to lead research on open-world medical vision for early and rare disease detection.",
   },
   {
     date: "2026-01",

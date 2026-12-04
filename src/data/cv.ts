@@ -6,7 +6,7 @@ export const experiences: Experience[] = [
         time: '2026 - present',
         title: 'Senior Postdoctoral Researcher',
         location: 'Munich, Germany',
-        description: 'Research on normative and generative learning and digital twins in healthcare. Co-coordinator of TWIN-X, a Horizon Europe project.',
+        description: 'Research on open-world medical vision, developing generative models to detect rare and previously unseen pathology in clinical imaging.',
     },
     {
         company: 'Technical University of Munich (TUM)',
