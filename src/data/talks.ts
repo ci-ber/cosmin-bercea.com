@@ -31,6 +31,7 @@ export type TalkItem = {
       badge: "Conference",
       media: {
         poster: "/media/talks/miccai26/podium.jpg",
+        mp4: "/media/talks/miccai26/highlight.mp4",
       },
       gallery: [
         "/media/talks/miccai26/podium.jpg",
@@ -63,7 +64,8 @@ export type TalkItem = {
       badge: "Oral",
       readTime: "1 min read",
       media: {
-        gif: "/media/neurips25.gif"
+        poster: "/media/talks/neurips25.jpg",
+        mp4: "/media/talks/neurips25.mp4",
       },
       papers: [
         "NOVA: A Benchmark for Rare Anomaly Localization and Clinical Reasoning in Brain MRI",
@@ -77,7 +79,8 @@ export type TalkItem = {
         badge: "Conference",
         readTime: "1 min read",
         media: {
-          gif: "/media/miccai25.gif",
+          poster: "/media/talks/miccai25.jpg",
+          mp4: "/media/talks/miccai25.mp4",
         },
         papers: [
           "Influence of Classification Task and Distribution Shift Type on OOD Detection in Fetal Ultrasound",
@@ -96,7 +99,8 @@ export type TalkItem = {
       badge: "Conference",
       readTime: "1 min read",
       media: {
-        gif: "/media/miccai24.gif",
+        poster: "/media/talks/miccai24.jpg",
+        mp4: "/media/talks/miccai24.mp4",
       },
       papers: [
         "Diffusion models with implicit guidance for medical anomaly detection",
@@ -117,7 +121,8 @@ export type TalkItem = {
       badge: "Conference",
       readTime: "1 min read",
       media: {
-        gif: "/media/miccai23.gif",
+        poster: "/media/talks/miccai23.jpg",
+        mp4: "/media/talks/miccai23.mp4",
       },
       papers: [
         "Reversing the Abnormal: Pseudo-Healthy Generative Networks for Anomaly Detection",
@@ -133,7 +138,8 @@ export type TalkItem = {
       badge: "Oral",
       readTime: "1 min read",
       media: {
-        gif: "/media/midl23.gif",
+        poster: "/media/talks/midl23.jpg",
+        mp4: "/media/talks/midl23.mp4",
       },
       papers: [
         "Generalizing Unsupervised Anomaly Detection: Towards Unbiased Pathology Screening",
