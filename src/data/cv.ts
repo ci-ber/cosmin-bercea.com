@@ -149,6 +149,14 @@ export const patents: Patent[] = [
 export const publications: Publication[] = [
     // 2026
     {
+        title: "Wasserstein-Aligned Localisation for VLM-Based Distributional OOD Detection in Medical Imaging",
+        authors:
+        "Bernhard Kainz, Johanna P. Müller, Matthew M. G. Baugh, Cosmin I. Bercea",
+        journal: "MICCAI",
+        time: "2026",
+        link: "https://doi.org/10.1007/978-3-032-38059-3_62",
+    },
+    {
         title: "SegMaST: Mamba-based Spatio-Temporal Modeling to Improve Longitudinal Disease Detection and Segmentation",
         authors:
         "Aswathi Varma, Jonas Weidner, Laurin Lux, Cosmin Bercea, Mark Mühlau, Jan Kirschke, Benedikt Wiestler, Daniel Rueckert",

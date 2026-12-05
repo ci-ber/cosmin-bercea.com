@@ -1,5 +1,6 @@
 ---
 import type { TalkItem } from "@/data/talks";
+import { publications } from "@/data/cv";
 
 interface Props {
   title?: string;
@@ -28,6 +29,14 @@ const fmt = (dateStr: string) => {
   if (Number.isNaN(d.getTime())) return dateStr;
   return new Intl.DateTimeFormat("en", { year: "numeric", month: "short" }).format(d);
 };
+
+// Papers come only from the CV publication list, matched by exact title.
+const paperFor = (title: string) => {
+  const p = publications.find((x) => x.title === title);
+  if (!p) throw new Error(`talks.ts: paper not found in cv.ts publications: "${title}"`);
+  return p;
+};
+const dialogId = (t: TalkItem) => `talk-${t.date}`;
 ---
 
 <section class="rounded-2xl border border-base-300 bg-base-100/60 backdrop-blur">
@@ -40,9 +49,11 @@ const fmt = (dateStr: string) => {
   <div class={`pb-4 ${maxHeightClass} overflow-y-auto talk-panels-scroll`}>
     <div class="grid gap-3">
       {sorted.map((t) => (
-        <a
-          href={t.href}
-          class="group relative h-[140px] rounded-xl overflow-hidden
+        <button
+          type="button"
+          data-talk-open={dialogId(t)}
+          aria-haspopup="dialog"
+          class="group relative block w-full text-left h-[140px] rounded-xl overflow-hidden
                  border border-base-300/60 bg-base-200
                  hover:border-primary/35 transition-colors
                  outline-none focus-visible:ring-2 focus-visible:ring-primary/40"
@@ -105,7 +116,7 @@ const fmt = (dateStr: string) => {
                 </div>
 
                 <span class="text-[10px] font-black uppercase tracking-[0.22em] text-white/75">
-                  Open story →
+                  Details →
                 </span>
               </div>
 
@@ -137,11 +148,108 @@ const fmt = (dateStr: string) => {
           </div>
 
           <div class="absolute inset-0 ring-1 ring-white/0 group-hover:ring-white/10 transition" />
-        </a>
+        </button>
       ))}
     </div>
   </div>
 </section>
+
+{/* Pop-ups (one per panel) */}
+{sorted.map((t) => {
+  const papers = (t.papers ?? []).map(paperFor);
+  const cover = t.media?.poster ?? t.media?.gif;
+  return (
+    <dialog id={dialogId(t)} class="modal modal-bottom sm:modal-middle">
+      <div class="modal-box max-w-xl p-0 overflow-y-auto bg-base-100 text-base-content">
+        {t.gallery?.length ? (
+          <div class="grid grid-cols-2 gap-1 bg-base-300">
+            {t.gallery.map((src, i) => (
+              <a href={src} target="_blank" rel="noopener" class="block aspect-[4/3] overflow-hidden">
+                <img src={src} alt={`${t.title}, photo ${i + 1}`} loading="lazy"
+                     class="w-full h-full object-cover hover:scale-[1.03] transition-transform duration-300" />
+              </a>
+            ))}
+          </div>
+        ) : cover ? (
+          <img src={cover} alt="" loading="lazy" class="w-full h-44 object-cover" />
+        ) : null}
+
+        <div class="p-5 space-y-4">
+          <div>
+            <div class="flex items-center gap-2 text-[10px] font-black uppercase tracking-[0.22em] text-base-content/50">
+              {t.badge && <span>{t.badge}</span>}
+              {t.badge && <span>·</span>}
+              <span>{fmt(t.date)}</span>
+            </div>
+            <h3 class="mt-1 text-lg font-extrabold tracking-tight">{t.title}</h3>
+            {t.subtitle && <p class="mt-1 text-sm text-base-content/70">{t.subtitle}</p>}
+          </div>
+
+          {(t.highlights || t.links?.length) && (
+            <div class="space-y-2">
+              {t.highlights && (
+                <>
+                  <div class="text-[10px] font-black uppercase tracking-[0.22em] text-base-content/50">
+                    {t.highlights.title}
+                  </div>
+                  <ul class="list-disc pl-4 space-y-1 text-sm leading-snug text-base-content/80 marker:text-primary">
+                    {t.highlights.items.map((h) => <li>{h}</li>)}
+                  </ul>
+                </>
+              )}
+              {t.links?.length ? (
+                <div class="flex flex-wrap gap-2 pt-1">
+                  {t.links.map((l) => (
+                    <a href={l.href} target="_blank" rel="noopener" class="btn btn-xs btn-outline rounded-full">
+                      {l.label} ↗
+                    </a>
+                  ))}
+                </div>
+              ) : null}
+            </div>
+          )}
+
+          {papers.length > 0 && (
+            <div class="space-y-2">
+              <div class="text-[10px] font-black uppercase tracking-[0.22em] text-base-content/50">
+                {papers.length === 1 ? "Paper" : "Papers"}
+              </div>
+              <ul class="space-y-2">
+                {papers.map((p) => (
+                  <li class="text-sm leading-snug">
+                    {p.link ? (
+                      <a href={p.link} target="_blank" rel="noopener" class="font-semibold hover:text-primary transition-colors">
+                        {p.title} <span aria-hidden="true">↗</span>
+                      </a>
+                    ) : (
+                      <span class="font-semibold">{p.title}</span>
+                    )}
+                    <div class="text-xs text-base-content/50">{p.journal}</div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          )}
+        </div>
+
+        <form method="dialog">
+          <button class="btn btn-sm btn-circle absolute right-2 top-2 border-0 bg-black/45 text-white hover:bg-black/65" aria-label="Close">✕</button>
+        </form>
+      </div>
+      <form method="dialog" class="modal-backdrop"><button>close</button></form>
+    </dialog>
+  );
+})}
+
+<script>
+  // One document-level listener: survives Astro view transitions.
+  document.addEventListener("click", (e) => {
+    const trigger = (e.target as HTMLElement | null)?.closest<HTMLElement>("[data-talk-open]");
+    if (!trigger) return;
+    const dlg = document.getElementById(trigger.dataset.talkOpen ?? "");
+    if (dlg instanceof HTMLDialogElement) dlg.showModal();
+  });
+</script>
 
 <style>
   .talk-panels-scroll::-webkit-scrollbar { width: 6px; }
